@@ -31,3 +31,12 @@ class Settings(BaseSettings):
 
 
 settings = Settings()
+
+if os.getenv("VERCEL") and settings.secret_is_default:
+    # No SECRET_KEY configured on the serverless host: use a random per-instance
+    # key (kept in /tmp next to the demo database, which is per-instance too).
+    import secrets
+    _key = Path(tempfile.gettempdir()) / "fintrac_secret"
+    if not _key.exists():
+        _key.write_text(secrets.token_urlsafe(48))
+    settings.secret_key = _key.read_text().strip()

@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-11 01:20:46",
+  "generated_at": "2026-12-11 01:24:11",
   "python": "3.13.18",
   "totals": {
     "total": 90,
     "passed": 90,
     "failed": 0,
     "skipped": 0,
-    "duration_ms": 7718.7,
-    "wall_seconds": 12.06
+    "duration_ms": 7011.5,
+    "wall_seconds": 11.41
   },
   "tests": [
     {
@@ -16,7 +16,7 @@
       "test": "test_health",
       "description": "GET /health answers ok without authentication.",
       "outcome": "passed",
-      "duration_ms": 10.2
+      "duration_ms": 9.9
     },
     {
       "id": "TC-02",
@@ -24,7 +24,7 @@
       "test": "test_login_success",
       "description": "Valid demo credentials return a bearer token and the user's role.",
       "outcome": "passed",
-      "duration_ms": 63.9
+      "duration_ms": 63.4
     },
     {
       "id": "TC-03",
@@ -32,7 +32,7 @@
       "test": "test_login_failure",
       "description": "A wrong password is rejected with 401 and no token.",
       "outcome": "passed",
-      "duration_ms": 61.9
+      "duration_ms": 59.7
     },
     {
       "id": "TC-04",
@@ -40,7 +40,7 @@
       "test": "test_me_returns_current_user",
       "description": "GET /auth/me returns the signed-in user's profile.",
       "outcome": "passed",
-      "duration_ms": 4.7
+      "duration_ms": 3.6
     },
     {
       "id": "TC-05",
@@ -48,7 +48,7 @@
       "test": "test_protected_routes_need_token[get-/dashboard]",
       "description": "Investigation routes return 401 without a token or with a forged one.",
       "outcome": "passed",
-      "duration_ms": 5.3
+      "duration_ms": 4.5
     },
     {
       "id": "TC-06",
@@ -56,7 +56,7 @@
       "test": "test_protected_routes_need_token[get-/alerts]",
       "description": "Investigation routes return 401 without a token or with a forged one.",
       "outcome": "passed",
-      "duration_ms": 4.6
+      "duration_ms": 2.9
     },
     {
       "id": "TC-07",
@@ -64,7 +64,7 @@
       "test": "test_protected_routes_need_token[get-/alerts/1]",
       "description": "Investigation routes return 401 without a token or with a forged one.",
       "outcome": "passed",
-      "duration_ms": 4.6
+      "duration_ms": 3.4
     },
     {
       "id": "TC-08",
@@ -72,7 +72,7 @@
       "test": "test_protected_routes_need_token[patch-/alerts/1]",
       "description": "Investigation routes return 401 without a token or with a forged one.",
       "outcome": "passed",
-      "duration_ms": 5.6
+      "duration_ms": 4.4
     },
     {
       "id": "TC-09",
@@ -80,7 +80,7 @@
       "test": "test_protected_routes_need_token[get-/transactions]",
       "description": "Investigation routes return 401 without a token or with a forged one.",
       "outcome": "passed",
-      "duration_ms": 3.9
+      "duration_ms": 2.9
     },
     {
       "id": "TC-10",
@@ -88,7 +88,7 @@
       "test": "test_protected_routes_need_token[get-/customers]",
       "description": "Investigation routes return 401 without a token or with a forged one.",
       "outcome": "passed",
-      "duration_ms": 5.0
+      "duration_ms": 3.1
     },
     {
       "id": "TC-11",
@@ -96,7 +96,7 @@
       "test": "test_protected_routes_need_token[post-/score]",
       "description": "Investigation routes return 401 without a token or with a forged one.",
       "outcome": "passed",
-      "duration_ms": 5.0
+      "duration_ms": 3.2
     },
     {
       "id": "TC-12",
@@ -104,7 +104,7 @@
       "test": "test_protected_routes_need_token[get-/model]",
       "description": "Investigation routes return 401 without a token or with a forged one.",
       "outcome": "passed",
-      "duration_ms": 4.4
+      "duration_ms": 2.7
     },
     {
       "id": "TC-13",
@@ -112,7 +112,7 @@
       "test": "test_protected_routes_need_token[get-/users]",
       "description": "Investigation routes return 401 without a token or with a forged one.",
       "outcome": "passed",
-      "duration_ms": 3.8
+      "duration_ms": 2.5
     },
     {
       "id": "TC-14",
@@ -128,7 +128,7 @@
       "test": "test_dashboard_shape",
       "description": "Dashboard returns totals, status/band breakdowns, daily alert counts and exposure.",
       "outcome": "passed",
-      "duration_ms": 23.5
+      "duration_ms": 22.0
     },
     {
       "id": "TC-16",
@@ -136,7 +136,7 @@
       "test": "test_alert_list_filters_and_sort",
       "description": "Alert queue filters by band and sorts by risk score, newest time and amount.",
       "outcome": "passed",
-      "duration_ms": 87.0
+      "duration_ms": 76.4
     },
     {
       "id": "TC-17",
@@ -144,7 +144,7 @@
       "test": "test_alert_detail_has_explanation_and_disclaimer",
       "description": "Alert detail carries scores, TreeSHAP factors, the disclaimer, customer context and allowed transitions.",
       "outcome": "passed",
-      "duration_ms": 66.8
+      "duration_ms": 64.7
     },
     {
       "id": "TC-18",
@@ -152,7 +152,7 @@
       "test": "test_unknown_alert_is_404",
       "description": "Requesting an alert that does not exist returns 404.",
       "outcome": "passed",
-      "duration_ms": 3.8
+      "duration_ms": 3.1
     },
     {
       "id": "TC-19",
@@ -160,7 +160,7 @@
       "test": "test_invalid_transition_conflict",
       "description": "Escalated -> New is not an allowed transition and returns 409.",
       "outcome": "passed",
-      "duration_ms": 72.5
+      "duration_ms": 60.2
     },
     {
       "id": "TC-20",
@@ -168,7 +168,7 @@
       "test": "test_close_without_note_rejected",
       "description": "Clearing or referring a case without a note returns 422 and leaves the status unchanged.",
       "outcome": "passed",
-      "duration_ms": 73.4
+      "duration_ms": 63.8
     },
     {
       "id": "TC-21",
@@ -176,7 +176,7 @@
       "test": "test_close_with_note_records_audit_trail",
       "description": "Closing with a note returns 200, saves the note, assigns the case and logs status + note events.",
       "outcome": "passed",
-      "duration_ms": 80.6
+      "duration_ms": 56.0
     },
     {
       "id": "TC-22",
@@ -184,7 +184,7 @@
       "test": "test_analyst_cannot_reopen_but_supervisor_can",
       "description": "Only a supervisor may reopen a closed case: analyst gets 403, supervisor 200.",
       "outcome": "passed",
-      "duration_ms": 136.5
+      "duration_ms": 121.3
     },
     {
       "id": "TC-23",
@@ -192,7 +192,7 @@
       "test": "test_analyst_cannot_assign_to_others",
       "description": "An analyst may take a case but not assign it to someone else (403); a supervisor may.",
       "outcome": "passed",
-      "duration_ms": 182.6
+      "duration_ms": 124.5
     },
     {
       "id": "TC-24",
@@ -200,7 +200,7 @@
       "test": "test_add_note_endpoint",
       "description": "POST /alerts/{id}/notes adds a note (201) and rejects an empty body (422).",
       "outcome": "passed",
-      "duration_ms": 93.6
+      "duration_ms": 64.2
     },
     {
       "id": "TC-25",
@@ -208,7 +208,7 @@
       "test": "test_score_normal_purchase_has_no_band",
       "description": "A routine daytime grocery purchase on the usual device and city scores below every alert band.",
       "outcome": "passed",
-      "duration_ms": 91.7
+      "duration_ms": 60.5
     },
     {
       "id": "TC-26",
@@ -216,7 +216,7 @@
       "test": "test_score_account_takeover_raises_band_and_alert",
       "description": "New device + other city + large night-time electronics buy gets a band; persist=true opens an alert.",
       "outcome": "passed",
-      "duration_ms": 182.1
+      "duration_ms": 128.2
     },
     {
       "id": "TC-27",
@@ -232,7 +232,7 @@
       "test": "test_transactions_and_customers",
       "description": "Transaction explorer filters by customer; customer list exposes categories, channels and cities.",
       "outcome": "passed",
-      "duration_ms": 68.0
+      "duration_ms": 66.4
     },
     {
       "id": "TC-29",
@@ -240,7 +240,7 @@
       "test": "test_link_endpoints_work_without_token",
       "description": "Link and message checks are public, return verdicts and reasons, and omit raw features.",
       "outcome": "passed",
-      "duration_ms": 15.5
+      "duration_ms": 14.7
     },
     {
       "id": "TC-30",
@@ -248,7 +248,7 @@
       "test": "test_link_history_requires_token",
       "description": "Link-check history needs a token and lists only the signed-in user's own checks.",
       "outcome": "passed",
-      "duration_ms": 16.9
+      "duration_ms": 15.7
     },
     {
       "id": "TC-31",
@@ -256,7 +256,7 @@
       "test": "test_model_card_returns_metrics",
       "description": "GET /model returns training metrics, link metrics, curves, thresholds and the feature list.",
       "outcome": "passed",
-      "duration_ms": 7.6
+      "duration_ms": 6.3
     },
     {
       "id": "TC-32",
@@ -264,7 +264,7 @@
       "test": "test_link_history_masks_pasted_numbers",
       "description": "Pasted CNIC, phone and OTP digits are masked before a checked message is stored.",
       "outcome": "passed",
-      "duration_ms": 13.0
+      "duration_ms": 7.1
     },
     {
       "id": "TC-33",
@@ -272,7 +272,7 @@
       "test": "test_pagination_parameters_are_validated",
       "description": "Negative offsets and out-of-range limits are rejected with 422 instead of reaching the database.",
       "outcome": "passed",
-      "duration_ms": 7.0
+      "duration_ms": 7.1
     },
     {
       "id": "TC-34",
@@ -288,7 +288,7 @@
       "test": "test_xgb_probability_matches_library",
       "description": "Engine fraud probability equals XGBoost predict_proba (max abs diff < 1e-5).",
       "outcome": "passed",
-      "duration_ms": 15.2
+      "duration_ms": 13.1
     },
     {
       "id": "TC-36",
@@ -296,7 +296,7 @@
       "test": "test_treeshap_matches_pred_contribs",
       "description": "Exact TreeSHAP values equal XGBoost pred_contribs per feature (< 1e-4).",
       "outcome": "passed",
-      "duration_ms": 83.7
+      "duration_ms": 81.5
     },
     {
       "id": "TC-37",
@@ -304,7 +304,7 @@
       "test": "test_treeshap_is_additive",
       "description": "SHAP values plus the expected value sum to the model margin (local accuracy).",
       "outcome": "passed",
-      "duration_ms": 83.0
+      "duration_ms": 81.5
     },
     {
       "id": "TC-38",
@@ -312,7 +312,7 @@
       "test": "test_iforest_matches_sklearn",
       "description": "NumPy Isolation Forest score_samples equals scikit-learn (< 1e-9).",
       "outcome": "passed",
-      "duration_ms": 102.7
+      "duration_ms": 99.3
     },
     {
       "id": "TC-39",
@@ -320,7 +320,7 @@
       "test": "test_logistic_matches_sklearn",
       "description": "NumPy logistic baseline equals scikit-learn predict_proba and its contributions sum to the logit.",
       "outcome": "passed",
-      "duration_ms": 4.8
+      "duration_ms": 6.4
     },
     {
       "id": "TC-40",
@@ -336,7 +336,7 @@
       "test": "test_no_missing_or_infinite_values",
       "description": "Feature matrix contains no NaN or infinite values.",
       "outcome": "passed",
-      "duration_ms": 2.4
+      "duration_ms": 2.8
     },
     {
       "id": "TC-42",
@@ -344,7 +344,7 @@
       "test": "test_index_preserved_for_any_row_order",
       "description": "build_features returns rows aligned to the input index even when the input is shuffled.",
       "outcome": "passed",
-      "duration_ms": 281.6
+      "duration_ms": 194.3
     },
     {
       "id": "TC-43",
@@ -352,7 +352,7 @@
       "test": "test_future_rows_do_not_change_past_features",
       "description": "Causality: appending later transactions never changes features of earlier rows.",
       "outcome": "passed",
-      "duration_ms": 160.5
+      "duration_ms": 155.4
     },
     {
       "id": "TC-44",
@@ -360,7 +360,7 @@
       "test": "test_future_anomaly_does_not_leak_backwards",
       "description": "Causality: a future fraud-like burst on another customer's device leaves earlier rows untouched.",
       "outcome": "passed",
-      "duration_ms": 298.1
+      "duration_ms": 189.2
     },
     {
       "id": "TC-45",
@@ -368,7 +368,7 @@
       "test": "test_online_features_equal_offline",
       "description": "online_features (one new row + history) equals build_features for sampled rows.",
       "outcome": "passed",
-      "duration_ms": 716.2
+      "duration_ms": 705.7
     },
     {
       "id": "TC-46",
@@ -376,7 +376,7 @@
       "test": "test_api_features_equal_training_features",
       "description": "API path (features_for on the seeded database) equals build_features for test-period rows.",
       "outcome": "passed",
-      "duration_ms": 2453.0
+      "duration_ms": 2350.3
     },
     {
       "id": "TC-47",
@@ -384,7 +384,7 @@
       "test": "test_stored_demo_scores_are_reproducible",
       "description": "Scores stored in the demo dataset equal the serving engine's score on features rebuilt from it.",
       "outcome": "passed",
-      "duration_ms": 517.7
+      "duration_ms": 524.2
     },
     {
       "id": "TC-48",
@@ -432,7 +432,7 @@
       "test": "test_split_boundary_matches_simulated_days",
       "description": "Training rows are exactly the transactions before day TRAIN_END in the simulator's clock.",
       "outcome": "passed",
-      "duration_ms": 271.0
+      "duration_ms": 374.0
     },
     {
       "id": "TC-54",
@@ -440,7 +440,7 @@
       "test": "test_official_domains_are_likely_safe[https://www.hbl.com/personal/cards]",
       "description": "Official bank, wallet and government domains are rated likely_safe with an 'official domain' reason.",
       "outcome": "passed",
-      "duration_ms": 0.2
+      "duration_ms": 0.3
     },
     {
       "id": "TC-55",
@@ -472,7 +472,7 @@
       "test": "test_official_domains_are_likely_safe[https://accounts.google.com/signin]",
       "description": "Official bank, wallet and government domains are rated likely_safe with an 'official domain' reason.",
       "outcome": "passed",
-      "duration_ms": 0.2
+      "duration_ms": 0.1
     },
     {
       "id": "TC-59",
@@ -504,7 +504,7 @@
       "test": "test_scam_techniques_are_flagged_with_reason[http://hbl-verify-account.xyz/login-Mentions HBL but is not on hbl.com]",
       "description": "Typosquats, brand mismatch, raw IPs, '@' tricks, punycode, APKs and shorteners are flagged with the right reason.",
       "outcome": "passed",
-      "duration_ms": 0.5
+      "duration_ms": 0.4
     },
     {
       "id": "TC-63",
@@ -520,7 +520,7 @@
       "test": "test_scam_techniques_are_flagged_with_reason[http://192.168.10.4:8080/meezan/update.html-raw IP address]",
       "description": "Typosquats, brand mismatch, raw IPs, '@' tricks, punycode, APKs and shorteners are flagged with the right reason.",
       "outcome": "passed",
-      "duration_ms": 0.2
+      "duration_ms": 0.1
     },
     {
       "id": "TC-65",
@@ -536,7 +536,7 @@
       "test": "test_scam_techniques_are_flagged_with_reason[https://xn--hbl0-qva.com/login-punycode]",
       "description": "Typosquats, brand mismatch, raw IPs, '@' tricks, punycode, APKs and shorteners are flagged with the right reason.",
       "outcome": "passed",
-      "duration_ms": 0.4
+      "duration_ms": 0.3
     },
     {
       "id": "TC-67",
@@ -568,7 +568,7 @@
       "test": "test_at_sign_trick_detected",
       "description": "A URL whose real host hides behind '@' is parsed to the real host and flagged.",
       "outcome": "passed",
-      "duration_ms": 0.3
+      "duration_ms": 0.4
     },
     {
       "id": "TC-71",
@@ -584,7 +584,7 @@
       "test": "test_message_extracts_urls_with_and_without_scheme",
       "description": "check_message finds links written with a scheme, with www., and as bare domains.",
       "outcome": "passed",
-      "duration_ms": 0.7
+      "duration_ms": 0.8
     },
     {
       "id": "TC-73",
@@ -608,7 +608,7 @@
       "test": "test_checker_makes_no_network_calls",
       "description": "The checker reads only the URL text: it works with all sockets disabled.",
       "outcome": "passed",
-      "duration_ms": 0.7
+      "duration_ms": 0.6
     },
     {
       "id": "TC-76",
@@ -696,7 +696,7 @@
       "test": "test_deterministic_for_seed",
       "description": "The same seed gives an identical dataset; a different seed gives a different one.",
       "outcome": "passed",
-      "duration_ms": 1258.1
+      "duration_ms": 1044.2
     },
     {
       "id": "TC-87",
@@ -704,7 +704,7 @@
       "test": "test_fraud_rate_in_sane_band",
       "description": "Fraud is rare but present: between 0.05% and 2% of transactions.",
       "outcome": "passed",
-      "duration_ms": 0.5
+      "duration_ms": 0.4
     },
     {
       "id": "TC-88",
@@ -712,7 +712,7 @@
       "test": "test_all_typologies_present",
       "description": "All five documented fraud typologies are injected, and only fraud rows carry them.",
       "outcome": "passed",
-      "duration_ms": 9.8
+      "duration_ms": 9.4
     },
     {
       "id": "TC-89",
@@ -720,7 +720,7 @@
       "test": "test_ids_unique_and_sorted",
       "description": "Transaction ids are unique and rows are sorted by timestamp.",
       "outcome": "passed",
-      "duration_ms": 7.2
+      "duration_ms": 6.4
     },
     {
       "id": "TC-90",
@@ -728,7 +728,7 @@
       "test": "test_schema_and_value_ranges",
       "description": "Amounts are positive, no required field is missing, and every row lies inside the simulated window.",
       "outcome": "passed",
-      "duration_ms": 13.7
+      "duration_ms": 10.7
     }
   ]
 }
