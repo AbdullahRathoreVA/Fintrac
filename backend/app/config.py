@@ -33,10 +33,9 @@ class Settings(BaseSettings):
 settings = Settings()
 
 if os.getenv("VERCEL") and settings.secret_is_default:
-    # No SECRET_KEY configured on the serverless host: use a random per-instance
-    # key (kept in /tmp next to the demo database, which is per-instance too).
-    import secrets
-    _key = Path(tempfile.gettempdir()) / "fintrac_secret"
-    if not _key.exists():
-        _key.write_text(secrets.token_urlsafe(48))
-    settings.secret_key = _key.read_text().strip()
+    # Demo fallback when no SECRET_KEY is configured on the serverless host: derive
+    # one key per deployment so every instance of that deployment agrees on it.
+    # The demo accounts are public anyway; set SECRET_KEY for any real use.
+    import hashlib
+    _seed = "|".join(os.getenv(k, "") for k in ("VERCEL_PROJECT_ID", "VERCEL_DEPLOYMENT_ID", "VERCEL_URL"))
+    settings.secret_key = hashlib.sha256(("fintrac-demo|" + _seed).encode()).hexdigest()
