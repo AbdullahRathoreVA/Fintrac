@@ -34,8 +34,8 @@ settings = Settings()
 
 if os.getenv("VERCEL") and settings.secret_is_default:
     # Demo fallback when no SECRET_KEY is configured on the serverless host: derive
-    # one key per deployment so every instance of that deployment agrees on it.
+    # one key per project so every instance and redeploy agrees on it.
     # The demo accounts are public anyway; set SECRET_KEY for any real use.
     import hashlib
-    _seed = "|".join(os.getenv(k, "") for k in ("VERCEL_PROJECT_ID", "VERCEL_DEPLOYMENT_ID", "VERCEL_URL"))
+    _seed = "|".join(os.getenv(k, "") for k in ("VERCEL_PROJECT_ID", "VERCEL_PROJECT_PRODUCTION_URL"))
     settings.secret_key = hashlib.sha256(("fintrac-demo|" + _seed).encode()).hexdigest()
