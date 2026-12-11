@@ -219,11 +219,11 @@
     "iforest_max_abs_diff": 1.1102230246251565e-16
   },
   "latency_ms": {
-    "engine_score_single": 0.3470877349991497,
-    "engine_treeshap_single": 27.400750899994364,
-    "engine_iforest_single": 0.7070184400026847,
-    "xgboost_library_single": 0.15464524999970308,
-    "xgboost_library_batch_1000_per_txn": 0.0009637188000056085
+    "engine_score_single": 0.3701364249991457,
+    "engine_treeshap_single": 31.454851950002194,
+    "engine_iforest_single": 0.6407140000010259,
+    "xgboost_library_single": 0.1391656250007145,
+    "xgboost_library_batch_1000_per_txn": 0.0009230275999925653
   },
   "global_importance": [
     {
@@ -287,5 +287,5 @@
       "mean_abs_shap": 0.3986087441444397
     }
   ],
-  "runtime_seconds": 45.6
+  "runtime_seconds": 50.7
 }

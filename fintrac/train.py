@@ -312,9 +312,11 @@ def _demo_slice(df, X, te, spec_x, spec_i, meta):
 def _curves_json(curves, calib, yte):
     """Down-sampled curve points so the dashboard can draw interactive charts."""
     out = {"pr": {}, "calibration": {}}
+    grid = np.linspace(0, 1, 51)
     for name, (p, r, _) in curves.items():
-        idx = np.unique(np.linspace(0, len(p) - 1, 80).astype(int))
-        out["pr"][name] = [[round(float(r[i]), 4), round(float(p[i]), 4)] for i in idx]
+        # interpolated precision: best precision achievable at recall >= each grid point
+        best = [float(p[r >= g].max()) if (r >= g).any() else 0.0 for g in grid]
+        out["pr"][name] = [[round(float(g), 4), round(b, 4)] for g, b in zip(grid, best)]
     for name in ("XGBoost", "Logistic Regression"):
         for tag, p in (("raw", np.clip(calib[name][2], 0, 1)), ("calibrated", calib[name][3])):
             fy, fx = calibration_curve(yte, p, n_bins=8, strategy="quantile")
