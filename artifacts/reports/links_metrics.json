@@ -1,0 +1,268 @@
+{
+  "corpus": {
+    "urls": 10073,
+    "legit": 6262,
+    "scam": 3811,
+    "train": 7715,
+    "test": 2358,
+    "split": "grouped by registered domain",
+    "shared_domains_train_test": 0
+  },
+  "test": {
+    "pr_auc": 0.9942383916482977,
+    "roc_auc": 0.995344157953807,
+    "precision": 0.986444212721585,
+    "recall": 0.9555555555555556,
+    "f1": 0.9707542329399692,
+    "fpr": 0.009502923976608187
+  },
+  "weights": [
+    {
+      "feature": "subdomain_depth",
+      "coef": -4.389635341750601
+    },
+    {
+      "feature": "host_length",
+      "coef": 2.890312939527585
+    },
+    {
+      "feature": "risky_tld",
+      "coef": 2.749184721509485
+    },
+    {
+      "feature": "url_length_log",
+      "coef": -2.6682210206318175
+    },
+    {
+      "feature": "brand_mismatch",
+      "coef": 2.549907469186171
+    },
+    {
+      "feature": "official",
+      "coef": -2.1212857992015017
+    },
+    {
+      "feature": "host_hyphens",
+      "coef": 2.061122599178311
+    },
+    {
+      "feature": "host_digits",
+      "coef": 1.7725924453587252
+    },
+    {
+      "feature": "path_length_log",
+      "coef": 1.2626358832848557
+    },
+    {
+      "feature": "typosquat",
+      "coef": 1.2151093886331548
+    },
+    {
+      "feature": "no_https",
+      "coef": 1.0021933709434323
+    },
+    {
+      "feature": "keyword_hits",
+      "coef": 0.8406597248020237
+    },
+    {
+      "feature": "free_hosting",
+      "coef": -0.5093223509464022
+    },
+    {
+      "feature": "has_ip",
+      "coef": 0.26896362092173864
+    },
+    {
+      "feature": "host_entropy",
+      "coef": -0.2548986824582417
+    },
+    {
+      "feature": "punycode",
+      "coef": 0.2016827637554431
+    },
+    {
+      "feature": "has_port",
+      "coef": 0.15894101499753938
+    },
+    {
+      "feature": "risky_extension",
+      "coef": 0.12696681157978149
+    },
+    {
+      "feature": "shortener",
+      "coef": 0.12478305456748752
+    },
+    {
+      "feature": "has_at",
+      "coef": 0.10231341674802022
+    },
+    {
+      "feature": "query_params",
+      "coef": -0.079339110263943
+    },
+    {
+      "feature": "non_ascii",
+      "coef": 0.0
+    },
+    {
+      "feature": "double_slash",
+      "coef": 0.0
+    }
+  ],
+  "examples": [
+    {
+      "url": "https://www.hbl.com/personal/cards",
+      "host": "www.hbl.com",
+      "domain": "hbl.com",
+      "risk": 0.0,
+      "verdict": "likely_safe",
+      "reasons": [
+        "Domain hbl.com is an official domain of a known organisation"
+      ],
+      "features": null
+    },
+    {
+      "url": "http://hbl-verify-account.xyz/login",
+      "host": "hbl-verify-account.xyz",
+      "domain": "hbl-verify-account.xyz",
+      "risk": 1.0,
+      "verdict": "dangerous",
+      "reasons": [
+        "Ends in a domain extension that is cheap and often abused",
+        "Mentions HBL but is not on hbl.com",
+        "Uses pressure words such as 'login', 'verify', 'account'",
+        "Does not use an encrypted (https) connection"
+      ],
+      "features": null
+    },
+    {
+      "url": "https://jazzcash.com.pk",
+      "host": "jazzcash.com.pk",
+      "domain": "jazzcash.com.pk",
+      "risk": 0.0059,
+      "verdict": "likely_safe",
+      "reasons": [
+        "Domain jazzcash.com.pk is an official domain of a known organisation"
+      ],
+      "features": null
+    },
+    {
+      "url": "https://jazzcassh.com/claim?token=88",
+      "host": "jazzcassh.com",
+      "domain": "jazzcassh.com",
+      "risk": 0.9992,
+      "verdict": "dangerous",
+      "reasons": [
+        "Domain looks like jazzcash.com.pk with a small spelling change",
+        "Uses pressure words such as 'claim'"
+      ],
+      "features": null
+    },
+    {
+      "url": "bit.ly/bisp8171",
+      "host": "bit.ly",
+      "domain": "bit.ly",
+      "risk": 1.0,
+      "verdict": "dangerous",
+      "reasons": [
+        "Mentions BISP but is not on bisp.gov.pk",
+        "Is a shortened link that hides the real destination",
+        "Uses pressure words such as '8171'"
+      ],
+      "features": null
+    },
+    {
+      "url": "http://192.168.10.4:8080/meezan/update.html",
+      "host": "192.168.10.4",
+      "domain": "10.4",
+      "risk": 1.0,
+      "verdict": "dangerous",
+      "reasons": [
+        "Mentions MEEZAN but is not on meezanbank.com",
+        "Does not use an encrypted (https) connection",
+        "Uses a raw IP address instead of a domain name",
+        "Points to an unusual network port",
+        "Uses pressure words such as 'update'"
+      ],
+      "features": null
+    }
+  ],
+  "message_example": {
+    "risk": 1.0,
+    "verdict": "dangerous",
+    "links": [
+      {
+        "url": "http://bisp8171-online.xyz/claim",
+        "host": "bisp8171-online.xyz",
+        "domain": "bisp8171-online.xyz",
+        "risk": 1.0,
+        "verdict": "dangerous",
+        "reasons": [
+          "Ends in a domain extension that is cheap and often abused",
+          "Mentions BISP but is not on bisp.gov.pk",
+          "Does not use an encrypted (https) connection",
+          "Uses pressure words such as 'claim', '8171'"
+        ],
+        "features": {
+          "url_length_log": 3.4965075614664802,
+          "host_length": 19.0,
+          "path_length_log": 1.9459101490553132,
+          "subdomain_depth": 0.0,
+          "host_hyphens": 1.0,
+          "host_digits": 4.0,
+          "has_ip": 0.0,
+          "has_at": 0.0,
+          "punycode": 0.0,
+          "non_ascii": 0.0,
+          "risky_tld": 1.0,
+          "shortener": 0.0,
+          "free_hosting": 0.0,
+          "no_https": 1.0,
+          "brand_mismatch": 1.0,
+          "typosquat": 0.0,
+          "keyword_hits": 2.0,
+          "host_entropy": 3.8365916681089787,
+          "query_params": 0.0,
+          "has_port": 0.0,
+          "risky_extension": 0.0,
+          "double_slash": 0.0,
+          "official": 0.0
+        }
+      }
+    ],
+    "signals": [
+      {
+        "kind": "urgency",
+        "label": "Pushes you to act fast",
+        "matched": [
+          "foran"
+        ]
+      },
+      {
+        "kind": "reward",
+        "label": "Promises money or a prize",
+        "matched": [
+          "mubarak",
+          "rs"
+        ]
+      },
+      {
+        "kind": "credential_request",
+        "label": "Asks for a code, PIN, CNIC or password",
+        "matched": [
+          "otp",
+          "cnic"
+        ]
+      },
+      {
+        "kind": "impersonation",
+        "label": "Claims to be from a bank, wallet or government scheme",
+        "matched": [
+          "bisp",
+          "8171"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,291 @@
+{
+  "dataset": {
+    "name": "FinTrac-Synth v1 (synthetic)",
+    "rows": 322546,
+    "customers": 3000,
+    "merchants": 600,
+    "devices": 4878,
+    "days": 120,
+    "fraud": 683,
+    "fraud_rate": 0.0021175274224451705,
+    "imbalance_ratio": 471.2489019033675,
+    "missing_values": {},
+    "by_scenario": {
+      "card_testing": 234,
+      "mule_transfer": 149,
+      "account_takeover": 148,
+      "merchant_breach": 101,
+      "social_engineering": 51
+    },
+    "amount_pkr": {
+      "legit_median": 5607.21,
+      "fraud_median": 33937.23
+    },
+    "fraud_by_channel": {
+      "atm": 0.0013492475350285417,
+      "ecommerce": 0.0030402987167282842,
+      "pos": 0.0,
+      "wallet_transfer": 0.006661115736885929
+    }
+  },
+  "split": {
+    "scheme": "temporal",
+    "train_days": [
+      0,
+      79
+    ],
+    "validation_days": [
+      80,
+      99
+    ],
+    "test_days": [
+      100,
+      119
+    ],
+    "rows": {
+      "train": 214983,
+      "validation": 53984,
+      "test": 53579
+    },
+    "fraud": {
+      "train": 450,
+      "validation": 143,
+      "test": 90
+    },
+    "customers_in_train_and_test": 2978
+  },
+  "models": {
+    "Logistic Regression": {
+      "pr_auc": 0.6976040270348017,
+      "roc_auc": 0.9949231513852277,
+      "brier_calibrated": 0.0007845391513561582,
+      "ece_calibrated": 0.00010865833301604679,
+      "ece_raw": 0.04093365518613744,
+      "at_capacity": {
+        "threshold": 0.9014391807249608,
+        "tp": 72,
+        "fp": 372,
+        "fn": 18,
+        "tn": 53117,
+        "precision": 0.16216216216216217,
+        "recall": 0.8,
+        "f1": 0.2696629213483146,
+        "fpr": 0.006954700966553871,
+        "alerts_per_day": 22.2
+      }
+    },
+    "Random Forest": {
+      "pr_auc": 0.8799273465717653,
+      "roc_auc": 0.9993587466581915,
+      "brier_calibrated": 0.00046084227868876905,
+      "ece_calibrated": 1.9090889646847763e-05,
+      "ece_raw": 0.009086799323913267,
+      "at_capacity": {
+        "threshold": 0.19404714552965607,
+        "tp": 87,
+        "fp": 322,
+        "fn": 3,
+        "tn": 53167,
+        "precision": 0.21271393643031786,
+        "recall": 0.9666666666666667,
+        "f1": 0.34869739478957923,
+        "fpr": 0.006019929331264372,
+        "alerts_per_day": 20.45
+      }
+    },
+    "XGBoost": {
+      "pr_auc": 0.8978599117933586,
+      "roc_auc": 0.9994700883463059,
+      "brier_calibrated": 0.0004109447472728789,
+      "ece_calibrated": 1.4157489975484983e-06,
+      "ece_raw": 0.002936658033443143,
+      "at_capacity": {
+        "threshold": 0.0964178740978241,
+        "tp": 88,
+        "fp": 315,
+        "fn": 2,
+        "tn": 53174,
+        "precision": 0.21836228287841192,
+        "recall": 0.9777777777777777,
+        "f1": 0.3569979716024341,
+        "fpr": 0.005889061302323842,
+        "alerts_per_day": 20.15
+      }
+    },
+    "Isolation Forest (unsupervised)": {
+      "pr_auc": 0.4283879814787609,
+      "roc_auc": 0.9488154366110582,
+      "brier_calibrated": 0.0013007489745649116,
+      "ece_calibrated": 0.0007763399347930835,
+      "ece_raw": null,
+      "at_capacity": {
+        "threshold": 0.5390543195478862,
+        "tp": 58,
+        "fp": 410,
+        "fn": 32,
+        "tn": 53079,
+        "precision": 0.12393162393162394,
+        "recall": 0.6444444444444445,
+        "f1": 0.20788530465949823,
+        "fpr": 0.00766512740937389,
+        "alerts_per_day": 23.4
+      }
+    }
+  },
+  "class_weighting": {
+    "scale_pos_weight": 476.74,
+    "note": "computed on the training fold only"
+  },
+  "workload": [
+    {
+      "capacity_per_day": 10,
+      "threshold": 0.5804800987243652,
+      "tp": 81,
+      "fp": 69,
+      "fn": 9,
+      "tn": 53420,
+      "precision": 0.54,
+      "recall": 0.9,
+      "f1": 0.675,
+      "fpr": 0.0012899848566995083,
+      "alerts_per_day": 7.5
+    },
+    {
+      "capacity_per_day": 25,
+      "threshold": 0.0964178740978241,
+      "tp": 88,
+      "fp": 315,
+      "fn": 2,
+      "tn": 53174,
+      "precision": 0.21836228287841192,
+      "recall": 0.9777777777777777,
+      "f1": 0.3569979716024341,
+      "fpr": 0.005889061302323842,
+      "alerts_per_day": 20.15
+    },
+    {
+      "capacity_per_day": 50,
+      "threshold": 0.02420634776353836,
+      "tp": 90,
+      "fp": 809,
+      "fn": 0,
+      "tn": 52680,
+      "precision": 0.10011123470522804,
+      "recall": 1.0,
+      "f1": 0.1820020222446916,
+      "fpr": 0.01512460505898409,
+      "alerts_per_day": 44.95
+    },
+    {
+      "capacity_per_day": 100,
+      "threshold": 0.007392586674541235,
+      "tp": 90,
+      "fp": 1759,
+      "fn": 0,
+      "tn": 51730,
+      "precision": 0.048674959437533805,
+      "recall": 1.0,
+      "f1": 0.09283135636926251,
+      "fpr": 0.032885266129484565,
+      "alerts_per_day": 92.45
+    }
+  ],
+  "recall_by_scenario": {
+    "account_takeover": 1.0,
+    "card_testing": 1.0,
+    "merchant_breach": 1.0,
+    "mule_transfer": 1.0,
+    "social_engineering": 0.8888888888888888
+  },
+  "leakage": {
+    "temporal_split_pr_auc": 0.9211808613769854,
+    "random_split_pr_auc": 0.9200749207244352,
+    "customer_disjoint_split_pr_auc": 0.8973469818727223,
+    "with_leaky_customer_fraud_rate_pr_auc": 0.9733531640606436,
+    "excluded_columns": [
+      "txn_id",
+      "customer_id",
+      "merchant_id",
+      "device_id",
+      "payee_id",
+      "ts",
+      "is_fraud",
+      "scenario"
+    ],
+    "id_or_label_columns_in_features": []
+  },
+  "engine_parity": {
+    "max_abs_margin_diff": 7.015365737217394e-06,
+    "iforest_max_abs_diff": 1.1102230246251565e-16
+  },
+  "latency_ms": {
+    "engine_score_single": 0.3470877349991497,
+    "engine_treeshap_single": 27.400750899994364,
+    "engine_iforest_single": 0.7070184400026847,
+    "xgboost_library_single": 0.15464524999970308,
+    "xgboost_library_batch_1000_per_txn": 0.0009637188000056085
+  },
+  "global_importance": [
+    {
+      "feature": "amount_log",
+      "label": "Transaction amount",
+      "mean_abs_shap": 2.4956157207489014
+    },
+    {
+      "feature": "mins_since_prev_log",
+      "label": "Time since previous transaction",
+      "mean_abs_shap": 1.9368979930877686
+    },
+    {
+      "feature": "amount_z",
+      "label": "Amount vs. this customer's usual spend",
+      "mean_abs_shap": 1.1166483163833618
+    },
+    {
+      "feature": "new_device",
+      "label": "Device not seen before for this customer",
+      "mean_abs_shap": 0.9815719723701477
+    },
+    {
+      "feature": "device_customers_prior",
+      "label": "Other customers seen on this device",
+      "mean_abs_shap": 0.7663947343826294
+    },
+    {
+      "feature": "hour",
+      "label": "Hour of day",
+      "mean_abs_shap": 0.7235373854637146
+    },
+    {
+      "feature": "ch_wallet_transfer",
+      "label": "Channel: wallet transfer",
+      "mean_abs_shap": 0.5831304788589478
+    },
+    {
+      "feature": "cat_online_marketplace",
+      "label": "Category: online marketplace",
+      "mean_abs_shap": 0.5633335709571838
+    },
+    {
+      "feature": "amount_sum_24h_log",
+      "label": "Amount spent in the previous 24 hours",
+      "mean_abs_shap": 0.5192840099334717
+    },
+    {
+      "feature": "ch_pos",
+      "label": "Channel: pos",
+      "mean_abs_shap": 0.5058228373527527
+    },
+    {
+      "feature": "account_age_days_log",
+      "label": "Account age",
+      "mean_abs_shap": 0.4823451042175293
+    },
+    {
+      "feature": "new_counterparty",
+      "label": "First payment to this merchant/payee",
+      "mean_abs_shap": 0.3986087441444397
+    }
+  ],
+  "runtime_seconds": 45.6
+}

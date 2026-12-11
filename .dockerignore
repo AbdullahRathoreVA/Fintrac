@@ -1,0 +1,11 @@
+.git
+.github
+**/__pycache__
+**/node_modules
+web/.next
+.env
+data/*.db
+artifacts/data/transactions.csv.gz
+artifacts/figures
+docs
+tests
