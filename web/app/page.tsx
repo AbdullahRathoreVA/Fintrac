@@ -326,7 +326,7 @@ export default function LandingPage() {
                       </span>
                       <div>
                         <p className="text-xs text-slate-400">Supervisor</p>
-                        <p className="text-sm font-medium text-white">Dr. Nadeem Mahmood</p>
+                        <p className="text-sm font-medium text-white">Sir Asim</p>
                       </div>
                     </div>
                   </div>

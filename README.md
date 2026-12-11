@@ -322,7 +322,7 @@ More in [docs/ETHICS.md](docs/ETHICS.md) and [docs/MODEL_CARD.md](docs/MODEL_CAR
 | Muhammad Waqar Ali Rathore | Team member |
 | Muhammad Nehal | Team member |
 
-**Supervisor:** Dr. Nadeem Mahmood
+**Supervisor:** Sir Asim
 **Department of Computer Science, University of Karachi**
 
 ## 📄 License
